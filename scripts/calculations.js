@@ -13,10 +13,11 @@ let totalExpensesValue = 0;
 for (let i = 0; i < expenseEntries.length; i++) {
   totalExpensesValue = totalExpensesValue + expenseEntries[i][1];
 }
-console.log(totalExpensesValue);
 
 function calculateAverageExpense() {
-  return totalExpensesValue / expenseEntries.length;
+  if (expenseEntries.length > 0) {
+    return totalExpensesValue / expenseEntries.length;
+  }
 }
 
 function calculateBalance() {
@@ -24,7 +25,7 @@ function calculateBalance() {
 }
 let balanceColor = "green";
 function updateBalanceColor() {
-  if (budgetValue < 0) {
+  if (calculateBalance() < 0) {
     balanceColor = "red";
   } else if (calculateBalance() < budgetValue / 4) {
     balanceColor = "orange";
@@ -64,7 +65,7 @@ function calculateLargestCategory() {
   for (let i = 0; i < categoriesTotals.length; i++) {
     if (categoriesTotals[i][1] > atm) {
       atm = categoriesTotals[i][1];
-      nameOfTheCategory = [i][0];
+      nameOfTheCategory = categoriesTotals[i][0];
     }
   }
   return nameOfTheCategory;
@@ -84,4 +85,5 @@ function calculateLargestCategory() {
 function addExpenseEntry(entry) {
   expenseEntries.push(entry);
   totalExpensesValue += entry[1];
+  updateBalanceColor();
 }
